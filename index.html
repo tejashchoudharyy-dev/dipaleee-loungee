@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dipalee Lounge | Fine Indian Dining in Buckingham</title>
+    <meta name="description" content="Award-winning Indian fine dining restaurant in Buckingham, UK. Experience authentic Indian cuisine crafted with tradition, elegance and unforgettable flavour.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#C8A96B',
+                        'gold-light': '#E8D5A3',
+                        'gold-dark': '#9A7B3F',
+                        charcoal: '#0B0B0B',
+                        'charcoal-light': '#1A1A1A',
+                        'charcoal-mid': '#141414',
+                        ivory: '#F5F0E8',
+                        'warm-white': '#FAF7F0',
+                    },
+                    fontFamily: {
+                        'display': ['"Playfair Display"', 'serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-charcoal text-ivory font-body overflow-x-hidden">
+
+    <!-- Luxury Loader -->
+    <div id="loader" class="fixed inset-0 z-[9999] bg-charcoal flex flex-col items-center justify-center">
+        <div class="loader-logo">
+            <div class="loader-ornament top-left"></div>
+            <div class="loader-ornament top-right"></div>
+            <div class="loader-ornament bottom-left"></div>
+            <div class="loader-ornament bottom-right"></div>
+            <span class="font-display text-3xl md:text-5xl text-gold tracking-[0.3em] font-medium">DIPALEE</span>
+            <span class="font-display text-lg md:text-2xl text-gold-light tracking-[0.5em] font-light -mt-1">LOUNGE</span>
+        </div>
+        <div class="loader-bar mt-10">
+            <div class="loader-progress"></div>
+        </div>
+        <p class="text-gold/50 text-sm tracking-[0.4em] uppercase mt-6 loader-text">Buckingham's Finest</p>
+    </div>
+
+    <!-- Ambient Audio Toggle -->
+    <button id="audioToggle" class="fixed bottom-6 right-6 z-[100] w-12 h-12 rounded-full bg-charcoal-light/80 backdrop-blur-xl border border-gold/20 flex items-center justify-center hover:border-gold/60 transition-all duration-500 group">
+        <i data-lucide="volume-2" class="w-5 h-5 text-gold group-hover:text-gold-light transition-colors"></i>
+    </button>
+
+    <!-- Floating Reservation Button (Mobile) -->
+    <a href="#reservation" id="floatingReserve" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] md:hidden bg-gradient-to-r from-gold-dark to-gold text-charcoal font-display text-sm tracking-wider px-8 py-3 rounded-full shadow-2xl shadow-gold/20 flex items-center gap-2 opacity-0 translate-y-20 transition-all duration-700">
+        <i data-lucide="calendar" class="w-4 h-4"></i>
+        BOOK A TABLE
+    </a>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scrollProgress" class="fixed top-0 left-0 w-full h-[2px] z-[200]">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light transition-all duration-100" style="width:0%"></div>
+    </div>
+
+    <!-- Mouse Light Effect -->
+    <div id="mouseLight" class="pointer-events-none fixed w-[600px] h-[600px] rounded-full z-[1] opacity-30 transition-opacity duration-300" style="background: radial-gradient(circle, rgba(200,169,107,0.08) 0%, transparent 70%); transform: translate(-50%, -50%);"></div>
+
+    <!-- Smart Cursor -->
+    <div id="smartCursor" class="hidden lg:block fixed z-[998] pointer-events-none">
+        <div class="cursor-dot w-2 h-2 bg-gold rounded-full absolute -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="cursor-ring w-10 h-10 border border-gold/40 rounded-full absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-200"></div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-[2]"></canvas>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[150] transition-all duration-700">
+        <div class="nav-inner mx-auto max-w-7xl px-6 md:px-12 py-4 md:py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="relative group flex flex-col items-center z-10">
+                <span class="font-display text-2xl md:text-3xl text-gold tracking-[0.2em] font-semibold group-hover:text-gold-light transition-colors duration-300">DIPALEE</span>
+                <span class="font-display text-[10px] md:text-xs text-gold-light/70 tracking-[0.4em] -mt-1">LOUNGE</span>
+                <div class="absolute -inset-4 bg-gold/5 rounded-xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500"></div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden lg:flex items-center gap-1">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#banquet" class="nav-link">Banquet</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#reservation" class="nav-link">Contact</a>
+            </div>
+
+            <!-- Book Table Button -->
+            <a href="#reservation" class="hidden lg:inline-flex magnetic-btn items-center gap-2 bg-gradient-to-r from-gold-dark to-gold text-charcoal font-display text-sm tracking-wider px-7 py-3 rounded-full hover:shadow-lg hover:shadow-gold/30 transition-all duration-500 group">
+                <i data-lucide="utensils" class="w-4 h-4 group-hover:rotate-12 transition-transform"></i>
+                BOOK A TABLE
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menuToggle" class="lg:hidden relative w-10 h-10 flex flex-col items-center justify-center gap-1.5 z-50">
+                <span class="menu-line w-6 h-[1.5px] bg-gold transition-all duration-500"></span>
+                <span class="menu-line w-6 h-[1.5px] bg-gold transition-all duration-500"></span>
+                <span class="menu-line w-4 h-[1.5px] bg-gold transition-all duration-500 ml-auto"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 z-[140] bg-charcoal/98 backdrop-blur-2xl flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-700">
+        <div class="flex flex-col items-center gap-2">
+            <a href="#hero" class="mobile-link font-display text-3xl text-ivory/80 hover:text-gold tracking-[0.2em] transition-all duration-500 py-3">Home</a>
+            <a href="#about" class="mobile-link font-display text-3xl text-ivory/80 hover:text-gold tracking-[0.2em] transition-all duration-500 py-3">About</a>
+            <a href="#menu" class="mobile-link font-display text-3xl text-ivory/80 hover:text-gold tracking-[0.2em] transition-all duration-500 py-3">Menu</a>
+            <a href="#gallery" class="mobile-link font-display text-3xl text-ivory/80 hover:text-gold tracking-[0.2em] transition-all duration-500 py-3">Gallery</a>
+            <a href="#banquet" class="mobile-link font-display text-3xl text-ivory/80 hover:text-gold tracking-[0.2em] transition-all duration-500 py-3">Banquet</a>
+            <a href="#reviews" class="mobile-link font-display text-3xl text-ivory/80 hover:text-gold tracking-[0.2em] transition-all duration-500 py-3">Reviews</a>
+            <a href="#reservation" class="mobile-link font-display text-3xl text-ivory/80 hover:text-gold tracking-[0.2em] transition-all duration-500 py-3">Contact</a>
+        </div>
+        <div class="mt-12">
+            <a href="#reservation" class="bg-gradient-to-r from-gold-dark to-gold text-charcoal font-display tracking-wider px-10 py-4 rounded-full">BOOK A TABLE</a>
+        </div>
+        <div class="flex gap-6 mt-10">
+            <a href="#" class="text-gold/60 hover:text-gold transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+            <a href="#" class="text-gold/60 hover:text-gold transition-colors"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+            <a href="#" class="text-gold/60 hover:text-gold transition-colors"><i data-lucide="phone" class="w-6 h-6"></i></a>
+        </div>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+        <!-- Hero Background Image -->
+        <div class="absolute inset-0">
+            <img src="http://static.photos/food/1200x630/42" alt="Indian cuisine" class="w-full h-full object-cover scale-110" id="heroBg">
+            <div class="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/50 to-charcoal"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal/60 via-transparent to-charcoal/60"></div>
+        </div>
+
+        <!-- Gold Glow Orbs -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/5 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gold/5 rounded-full blur-3xl animate-pulse-slow2"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <div class="hero-reveal">
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="w-16 md:w-24 h-[1px] bg-gradient-to-r from-transparent to-gold"></div>
+                    <span class="text-gold text-xs md:text-sm tracking-[0.5em] uppercase font-body font-light">Buckingham's Finest</span>
+                    <div class="w-16 md:w-24 h-[1px] bg-gradient-to-l from-transparent to-gold"></div>
+                </div>
+            </div>
+            <div class="hero-reveal">
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl xl:text-9xl text-warm-white leading-[0.95] mb-4">
+                    Experience <br>
+                    <span class="text-gold italic">The Art</span> of <br class="md:hidden">
+                    Indian <span class="text-gold italic">Fine Dining</span>
+                </h1>
+            </div>
+            <div class="hero-reveal">
+                <p class="text-ivory/70 text-base md:text-xl font-light max-w-2xl mx-auto mt-6 leading-relaxed">
+                    Award-winning Indian cuisine crafted with tradition, elegance and unforgettable flavour
+                </p>
+            </div>
+            <div class="hero-reveal flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+                <a href="#reservation" class="magnetic-btn group relative bg-gradient-to-r from-gold-dark to-gold text-charcoal font-display text-sm tracking-[0.2em] px-10 py-4 rounded-full overflow-hidden hover:shadow-2xl hover:shadow-gold/30 transition-all duration-500">
+                    <span class="relative z-10 flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4 group-hover:rotate-12 transition-transform"></i>
+                        BOOK A TABLE
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-gold to-gold-light opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                </a>
+                <a href="#menu" class="magnetic-btn group border border-gold/40 text-gold font-display text-sm tracking-[0.2em] px-10 py-4 rounded-full hover:bg-gold/10 hover:border-gold/80 transition-all duration-500">
+                    <span class="flex items-center gap-2">
+                        EXPLORE MENU
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 hero-reveal">
+            <span class="text-gold/40 text-[10px] tracking-[0.4em] uppercase">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-gold/60 to-transparent relative overflow-hidden">
+                <div class="w-full h-4 bg-gold absolute top-0 animate-scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="relative py-24 md:py-36 overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold/3 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Image Side -->
+                <div class="relative fade-up">
+                    <div class="relative overflow-hidden rounded-2xl">
+                        <img src="http://static.photos/food/640x360/88" alt="Dipalee Lounge Interior" class="w-full h-[400px] md:h-[550px] object-cover hover:scale-105 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"></div>
+                    </div>
+                    <!-- Floating accent card -->
+                    <div class="absolute -bottom-6 -right-4 md:-right-8 bg-charcoal-light/90 backdrop-blur-xl border border-gold/20 rounded-xl p-5 md:p-6 shadow-2xl shadow-gold/5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-gold-dark to-gold rounded-full flex items-center justify-center">
+                                <span class="text-charcoal font-display text-xl font-bold">25</span>
+                            </div>
+                            <div>
+                                <p class="text-gold font-display text-sm tracking-wider">Years of</p>
+                                <p class="text-ivory font-display text-lg">Excellence</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative frame -->
+                    <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-gold/30 rounded-tl-2xl"></div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="lg:pl-4">
+                    <div class="fade-up">
+                        <span class="text-gold text-xs tracking-[0.5em] uppercase font-body">Our Story</span>
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-warm-white mt-4 leading-tight fade-up">
+                        A Legacy of <br><span class="text-gold italic">Authentic</span> Flavours
+                    </h2>
+                    <div class="w-20 h-[2px] bg-gradient-to-r from-gold to-transparent mt-6 fade-up"></div>
+                    <p class="text-ivory/70 text-base md:text-lg leading-relaxed mt-8 fade-up">
+                        Established in the heart of Buckingham, Dipalee Lounge brings generations of Indian culinary heritage to your table. Our kitchen is where tradition meets innovation — every dish tells a story of passion, authenticity, and the relentless pursuit of perfection.
+                    </p>
+                    <p class="text-ivory/60 text-base md:text-lg leading-relaxed mt-4 fade-up">
+                        From the aromatic spice blends of Old Delhi to the coastal flavours of Kerala, our menu is a journey through India's most celebrated culinary traditions, crafted with the finest locally-sourced ingredients and served in an atmosphere of unmatched elegance.
+                    </p>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+                        <div class="fade-up group">
+                            <div class="text-3xl md:text-4xl font-display text-gold counter" data-target="25">0</div>
+                            <div class="text-ivory/50 text-sm mt-1">Years Legacy</div>
+                        </div>
+                        <div class="fade-up group">
+                            <div class="text-3xl md:text-4xl font-display text-gold counter" data-target="200">0</div>
+                            <div class="text-ivory/50 text-sm mt-1">Menu Dishes</div>
+                        </div>
+                        <div class="fade-up group">
+                            <div class="text-3xl md:text-4xl font-display text-gold counter" data-target="5">0</div>
+                            <div class="text-ivory/50 text-sm mt-1">Star Hygiene</div>
+                        </div>
+                        <div class="fade-up group">
+                            <div class="text-3xl md:text-4xl font-display text-gold counter" data-target="4">0</div>
+                            <div class="text-ivory/50 text-sm mt-1">.8 Rating</div>
+                        </div>
+                    </div>
+
+                    <!-- Feature Badges -->
+                    <div class="flex flex-wrap gap-3 mt-10 fade-up">
+                        <span class="px-4 py-2 border border-gold/20 rounded-full text-gold/80 text-xs tracking-wider flex items-center gap-2">
+                            <i data-lucide="award" class="w-3 h-3"></i> AWARD WINNING
+                        </span>
+                        <span class="px-4 py-2 border border-gold/20 rounded-full text-gold/80 text-xs tracking-wider flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-3 h-3"></i> HALAL CERTIFIED
+                        </span>
+                        <span class="px-4 py-2 border border-gold/20 rounded-full text-gold/80 text-xs tracking-wider flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i> 5-STAR HYGIENE
+                        </span>
+                        <span class="px-4 py-2 border border-gold/20 rounded-full text-gold/80 text-xs tracking-wider flex items-center gap-2">
+                            <i data-lucide="leaf" class="w-3 h-3"></i> VEGAN OPTIONS
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SIGNATURE DISHES HIGHLIGHT ===== -->
+    <section class="relative py-16 md:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.5em] uppercase font-body fade-up">Chef's Selection</span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-warm-white mt-4 fade-up">
+                    Signature <span class="text-gold italic">Masterpieces</span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Dish 1 -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer fade-up">
+                    <img src="http://static.photos/food/640x360/15" alt="Lamb Passanda" class="w-full h-72 md:h-96 object-cover group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/10 transition-all duration-500"></div>
+                    <!-- Steam effect -->
+                    <div class="steam-container absolute top-0 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="steam steam-1"></div>
+                        <div class="steam steam-2"></div>
+                        <div class="steam steam-3"></div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                        <span class="text-gold text-xs tracking-[0.3em] uppercase">Chef's Favourite</span>
+                        <h3 class="font-display text-2xl md:text-3xl text-warm-white mt-1">Lamb Passanda</h3>
+                        <p class="text-ivory/60 text-sm mt-2 line-clamp-2">Tender lamb in a rich, creamy almond & cashew sauce, slow-cooked to perfection</p>
+                    </div>
+                </div>
+                <!-- Dish 2 -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer fade-up">
+                    <img src="http://static.photos/food/640x360/23" alt="Jinga Lazawaab" class="w-full h-72 md:h-96 object-cover group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/10 transition-all duration-500"></div>
+                    <div class="steam-container absolute top-0 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="steam steam-1"></div>
+                        <div class="steam steam-2"></div>
+                        <div class="steam steam-3"></div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                        <span class="text-gold text-xs tracking-[0.3em] uppercase">Signature</span>
+                        <h3 class="font-display text-2xl md:text-3xl text-warm-white mt-1">Jinga Lazawaab</h3>
+                        <p class="text-ivory/60 text-sm mt-2 line-clamp-2">Exotic king prawns in a sizzling aromatic spice blend with fresh herbs</p>
+                    </div>
+                </div>
+                <!-- Dish 3 -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer fade-up">
+                    <img src="http://static.photos/food/640x360/55" alt="Old Delhi Butter Chicken" class="w-full h-72 md:h-96 object-cover group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/10 transition-all duration-500"></div>
+                    <div class="steam-container absolute top-0 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="steam steam-1"></div>
+                        <div class="steam steam-2"></div>
+                        <div class="steam steam-3"></div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                        <span class="text-gold text-xs tracking-[0.3em] uppercase">Legendary</span>
+                        <h3 class="font-display text-2xl md:text-3xl text-warm-white mt-1">Butter Chicken</h3>
+                        <p class="text-ivory/60 text-sm mt-2 line-clamp-2">Classic Old Delhi recipe — velvety tomato & butter gravy, a true icon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MENU SECTION ===== -->
+    <section id="menu" class="relative py-24 md:py-36 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal-mid to-charcoal"></div>
+        <div class="absolute top-1/2 left-0 w-[500px] h-[500px] bg-gold/3 rounded-full blur-3xl -translate-x-1/2"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.5em] uppercase font-body fade-up">Culinary Journey</span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-warm-white mt-4 fade-up">
+                    Our <span class="text-gold italic">Exquisite</span> Menu
+                </h2>
+                <div class="w-20 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-6"></div>
+            </div>
+
+            <!-- Menu Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-12 fade-up">
+                <button class="menu-tab active" data-category="starters">Starters</button>
+                <button class="menu-tab" data-category="tandoori">Tandoori</button>
+                <button class="menu-tab" data-category="specials">Exotic Specials</button>
+                <button class="menu-tab" data-category="curries">Classic Curries</button>
+                <button class="menu-tab" data-category="vegan">Vegan</button>
+                <button class="menu-tab" data-category="rice">Rice & Breads</button>
+                <button class="menu-tab" data-category="cocktails">Cocktails</button>
+            </div>
+
+            <!-- Menu Items Container -->
+            <div id="menuContainer" class="grid md:grid-cols-2 gap-4 md:gap-6">
+                <!-- Starters -->
+                <div class="menu-item menu-items-starters visible" data-category="starters">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Onion Bhaji</h4>
+                                    <span class="px-2 py-0.5 bg-gold/10 border border-gold/20 rounded text-gold text-[10px] tracking-wider">POPULAR</span>
+                                </div>
+                                <p class="text-ivory/50 text-sm mt-1.5">Crispy spiced onion fritters served with mint chutney</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£6.95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-starters visible" data-category="starters">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Paneer Tikka</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Marinated cottage cheese grilled in tandoor oven</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£7.50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-starters visible" data-category="starters">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Samosa Chaat</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Crispy samosas topped with chickpeas, yogurt & tamarind</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£6.50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-starters visible" data-category="starters">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Chicken Tikka</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Tender chicken pieces marinated in yoghurt & spices</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£8.50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tandoori -->
+                <div class="menu-item menu-items-tandoori hidden" data-category="tandoori">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Tandoori Mixed Grill</h4>
+                                    <span class="px-2 py-0.5 bg-gold/10 border border-gold/20 rounded text-gold text-[10px] tracking-wider">SIGNATURE</span>
+                                </div>
+                                <p class="text-ivory/50 text-sm mt-1.5">A grand selection of lamb, chicken & seekh kebabs from the tandoor</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£18.95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-tandoori hidden" data-category="tandoori">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Lamb chops</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Double-cut lamb chops marinated in chef's special blend</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£14.95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-tandoori hidden" data-category="tandoori">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Salmon Tikka</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Wild salmon marinated in dill, lemon & aromatic spices</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£12.95</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exotic Specials -->
+                <div class="menu-item menu-items-specials hidden" data-category="specials">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Lamb Passanda</h4>
+                                    <span class="px-2 py-0.5 bg-gold/10 border border-gold/20 rounded text-gold text-[10px] tracking-wider">CHEF'S FAVOURITE</span>
+                                </div>
+                                <p class="text-ivory/50 text-sm mt-1.5">Tender lamb in creamy almond & cashew sauce with saffron</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£15.95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-specials hidden" data-category="specials">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Jinga Lazawaab</h4>
+                                    <span class="px-2 py-0.5 bg-gold/10 border border-gold/20 rounded text-gold text-[10px] tracking-wider">SIGNATURE</span>
+                                </div>
+                                <p class="text-ivory/50 text-sm mt-1.5">King prawns in sizzling aromatic spice blend with fresh herbs</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£17.95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-specials hidden" data-category="specials">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Dipalee Special Biryani</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Royal basmati rice layered with aromatic spices & your choice of protein</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£16.95</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classic Curries -->
+                <div class="menu-item menu-items-curries hidden" data-category="curries">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Old Delhi Butter Chicken</h4>
+                                    <span class="px-2 py-0.5 bg-gold/10 border border-gold/20 rounded text-gold text-[10px] tracking-wider">LEGENDARY</span>
+                                </div>
+                                <p class="text-ivory/50 text-sm mt-1.5">Velvety tomato & butter gravy — our most iconic dish</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£13.95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-curries hidden" data-category="curries">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Rogan Josh</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Rich aromatic Kashmiri lamb curry with whole spices</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£13.95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-curries hidden" data-category="curries">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Lamb Saagwala</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Tender lamb cubes in fresh spinach & garlic sauce</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£13.50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-curries hidden" data-category="curries">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Chicken Korma</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Mild creamy curry with almonds, coconut & aromatic spices</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£12.95</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vegan -->
+                <div class="menu-item menu-items-vegan hidden" data-category="vegan">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Chana Masala</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Chickpeas in tangy spiced tomato gravy with fresh coriander</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£10.95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-vegan hidden" data-category="vegan">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Aloo Gobi</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Cauliflower & potato in aromatic turmeric & cumin sauce</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£10.50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-vegan hidden" data-category="vegan">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Daal Tadka</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Yellow lentils tempered with cumin, garlic & ghee</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£9.95</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rice & Breads -->
+                <div class="menu-item menu-items-rice hidden" data-category="rice">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Pilau Rice</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Fragrant basmati rice with spices & saffron</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£3.95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-rice hidden" data-category="rice">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Garlic Naan</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Soft leavened bread with fresh garlic & butter</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£3.50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-rice hidden" data-category="rice">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Bread Basket</h4>
+                                </div>
+                                <p class="text-ivory/50 text-sm mt-1.5">Selection of naan, roti & paratha served with dips</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£8.95</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cocktails -->
+                <div class="menu-item menu-items-cocktails hidden" data-category="cocktails">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Mumbai Mule</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Vodka, ginger beer, lime & fresh mint — our signature twist</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£10.50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-cocktails hidden" data-category="cocktails">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Spiced Old Fashioned</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Bourbon, cardamom, cinnamon & aromatic bitters</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£12.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item menu-items-cocktails hidden" data-category="cocktails">
+                    <div class="menu-card group relative bg-charcoal-light/50 backdrop-blur-sm border border-gold/10 rounded-xl p-5 md:p-6 hover:border-gold/30 hover:bg-charcoal-light/80 transition-all duration-500">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-display text-lg md:text-xl text-warm-white group-hover:text-gold transition-colors">Rose & Lychee Martini</h4>
+                                <p class="text-ivory/50 text-sm mt-1.5">Gin, rosewater, lychee liqueur & edible gold flake</p>
+                            </div>
+                            <span class="font-display text-gold text-lg">£11.50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 fade-up">
+                <a href="#reservation" class="magnetic-btn inline-flex items-center gap-2 border border-gold/40 text-gold font-display text-sm tracking-[0.2em] px-10 py-4 rounded-full hover:bg-gold/10 hover:border-gold/80 transition-all duration-500">
+                    VIEW FULL MENU
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BANQUET NIGHTS SECTION ===== -->
+    <section id="banquet" class="relative py-24 md:py-36 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="http://static.photos/food/1200x630/99" alt="Banquet" class="w-full h-full object-cover opacity-10">
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/95 to-charcoal"></div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-transparent to-charcoal/50"></div>
+        <!-- Floating particles -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="floating-particle w-2 h-2 bg-gold/20 rounded-full absolute" style="left:10%;top:20%;animation-delay:0s"></div>
+            <div class="floating-particle w-1.5 h-1.5 bg-gold/15 rounded-full absolute" style="left:25%;top:60%;animation-delay:2s"></div>
+            <div class="floating-particle w-3 h-3 bg-gold/10 rounded-full absolute" style="left:70%;top:30%;animation-delay:4s"></div>
+            <div class="floating-particle w-2 h-2 bg-gold/20 rounded-full absolute" style="left:85%;top:70%;animation-delay:1s"></div>
+            <div class="floating-particle w-1 h-1 bg-gold/30 rounded-full absolute" style="left:50%;top:80%;animation-delay:3s"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div>
+                    <div class="fade-up">
+                        <span class="text-gold text-xs tracking-[0.5em] uppercase font-body">Exclusive Event</span>
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-warm-white mt-4 leading-tight fade-up">
+                        Banquet <span class="text-gold italic">Nights</span>
+                    </h2>
+                    <div class="w-20 h-[2px] bg-gradient-to-r from-gold to-transparent mt-6 fade-up"></div>
+                    <p class="text-ivory/70 text-base md:text-lg leading-relaxed mt-8 fade-up">
+                        Experience the grandest Indian feast in Buckingham. Our legendary Banquet Nights transform every occasion into a royal celebration — unlimited courses of our finest dishes, served in an atmosphere of pure luxury.
+                    </p>
+
+                    <div class="mt-10 space-y-4 fade-up">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="crown" class="w-5 h-5 text-gold"></i>
+                            </div>
+                            <p class="text-ivory/70">Unlimited courses from our premium menu</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="wine" class="w-5 h-5 text-gold"></i>
+                            </div>
+                            <p class="text-ivory/70">Complimentary welcome drinks on arrival</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="users" class="w-5 h-5 text-gold"></i>
+                            </div>
+                            <p class="text-ivory/70">Perfect for groups, parties & celebrations</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 flex flex-col sm:flex-row items-start gap-6 fade-up">
+                        <a href="#reservation" class="magnetic-btn group relative bg-gradient-to-r from-gold-dark to-gold text-charcoal font-display text-sm tracking-[0.2em] px-10 py-4 rounded-full overflow-hidden hover:shadow-2xl hover:shadow-gold/30 transition-all duration-500">
+                            <span class="relative z-10 flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4 group-hover:rotate-12 transition-transform"></i>
+                                BOOK BANQUET
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-gold to-gold-light opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </a>
+                        <div class="flex items-center gap-3">
+                            <span class="font-display text-5xl text-gold">£16</span>
+                            <div>
+                                <span class="text-ivory/50 text-sm block">per person</span>
+                                <span class="text-gold/60 text-xs">Minimum 6 guests</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banquet Card -->
+                <div class="fade-up">
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-gold/20 to-transparent rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="relative bg-charcoal-light/60 backdrop-blur-xl border border-gold/20 rounded-2xl overflow-hidden hover:border-gold/40 transition-all duration-700">
+                            <img src="http://static.photos/food/640x360/77" alt="Banquet Table" class="w-full h-64 md:h-80 object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 flex items-end p-8">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-3">
+                                        <div class="flex gap-0.5">
+                                            <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                            <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                            <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                            <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                            <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                        </div>
+                                        <span class="text-gold/60 text-sm">Exceptional</span>
+                                    </div>
+                                    <p class="font-display text-2xl md:text-3xl text-warm-white">"An unforgettable dining experience"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Spotlight effect -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-gold/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCE SECTION ===== -->
+    <section class="relative py-24 md:py-36 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.5em] uppercase font-body fade-up">The Experience</span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-warm-white mt-4 fade-up">
+                    More Than <span class="text-gold italic">Dining</span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="group relative overflow-hidden rounded-2xl h-72 md:h-80 fade-up cursor-pointer">
+                    <img src="http://static.photos/restaurant/640x360/12" alt="Luxury Dining" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/10 transition-all duration-500"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-3 group-hover:bg-gold/20 group-hover:border-gold/60 transition-all duration-500">
+                            <i data-lucide="gem" class="w-6 h-6 text-gold"></i>
+                        </div>
+                        <h3 class="font-display text-xl md:text-2xl text-warm-white">Luxury Dining</h3>
+                        <p class="text-ivory/50 text-sm mt-2 max-w-[200px] opacity-0 group-hover:opacity-100 transition-opacity duration-500">An atmosphere of pure elegance and sophistication</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl h-72 md:h-80 fade-up cursor-pointer">
+                    <img src="http://static.photos/food/640x360/33" alt="Authentic Flavours" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/10 transition-all duration-500"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-3 group-hover:bg-gold/20 group-hover:border-gold/60 transition-all duration-500">
+                            <i data-lucide="flame" class="w-6 h-6 text-gold"></i>
+                        </div>
+                        <h3 class="font-display text-xl md:text-2xl text-warm-white">Authentic Flavours</h3>
+                        <p class="text-ivory/50 text-sm mt-2 max-w-[200px] opacity-0 group-hover:opacity-100 transition-opacity duration-500">Traditional recipes passed through generations</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl h-72 md:h-80 fade-up cursor-pointer">
+                    <img src="http://static.photos/event/640x360/8" alt="Celebrations" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/10 transition-all duration-500"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-3 group-hover:bg-gold/20 group-hover:border-gold/60 transition-all duration-500">
+                            <i data-lucide="party-popper" class="w-6 h-6 text-gold"></i>
+                        </div>
+                        <h3 class="font-display text-xl md:text-2xl text-warm-white">Celebrations</h3>
+                        <p class="text-ivory/50 text-sm mt-2 max-w-[200px] opacity-0 group-hover:opacity-100 transition-opacity duration-500">Create unforgettable memories with loved ones</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl h-72 md:h-80 fade-up cursor-pointer">
+                    <img src="http://static.photos/indoor/640x360/25" alt="Private Dining" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/10 transition-all duration-500"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-3 group-hover:bg-gold/20 group-hover:border-gold/60 transition-all duration-500">
+                            <i data-lucide="lock" class="w-6 h-6 text-gold"></i>
+                        </div>
+                        <h3 class="font-display text-xl md:text-2xl text-warm-white">Private Dining</h3>
+                        <p class="text-ivory/50 text-sm mt-2 max-w-[200px] opacity-0 group-hover:opacity-100 transition-opacity duration-500">Intimate spaces for exclusive gatherings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY SECTION ===== -->
+    <section id="gallery" class="relative py-24 md:py-36 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.5em] uppercase font-body fade-up">Visual Journey</span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-warm-white mt-4 fade-up">
+                    Our <span class="text-gold italic">Gallery</span>
+                </h2>
+                <div class="w-20 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-6"></div>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer fade-up" data-caption="Elegant Interiors">
+                    <img src="http://static.photos/restaurant/320x240/5" alt="Restaurant interior" class="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <i data-lucide="expand" class="w-6 h-6 text-gold"></i>
+                    </div>
+                </div>
+                <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer fade-up md:mt-8" data-caption="Signature Dishes">
+                    <img src="http://static.photos/food/320x240/18" alt="Signature dish" class="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <i data-lucide="expand" class="w-6 h-6 text-gold"></i>
+                    </div>
+                </div>
+                <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer fade-up" data-caption="Tandoori Flames">
+                    <img src="http://static.photos/food/320x240/29" alt="Tandoori" class="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <i data-lucide="expand" class="w-6 h-6 text-gold"></i>
+                    </div>
+                </div>
+                <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer fade-up md:mt-8" data-caption="Cocktail Bar">
+                    <img src="http://static.photos/restaurant/320x240/35" alt="Bar" class="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <i data-lucide="expand" class="w-6 h-6 text-gold"></i>
+                    </div>
+                </div>
+                <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer fade-up md:mt-8" data-caption="Private Dining">
+                    <img src="http://static.photos/indoor/320x240/40" alt="Private dining" class="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <i data-lucide="expand" class="w-6 h-6 text-gold"></i>
+                    </div>
+                </div>
+                <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer fade-up" data-caption="Exquisite Plating">
+                    <img src="http://static.photos/food/320x240/44" alt="Plated dish" class="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <i data-lucide="expand" class="w-6 h-6 text-gold"></i>
+                    </div>
+                </div>
+                <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer fade-up md:mt-8" data-caption="Celebrations">
+                    <img src="http://static.photos/event/320x240/50" alt="Celebration" class="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <i data-lucide="expand" class="w-6 h-6 text-gold"></i>
+                    </div>
+                </div>
+                <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer fade-up" data-caption="Ambient Lighting">
+                    <img src="http://static.photos/restaurant/320x240/60" alt="Ambiance" class="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <i data-lucide="expand" class="w-6 h-6 text-gold"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-[300] bg-charcoal/95 backdrop-blur-xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500">
+        <button id="lightboxClose" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-charcoal-light/80 border border-gold/20 flex items-center justify-center hover:border-gold/60 transition-all z-10">
+            <i data-lucide="x" class="w-6 h-6 text-gold"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="" class="max-w-[90vw] max-h-[85vh] object-contain rounded-xl">
+        <p id="lightboxCaption" class="absolute bottom-8 left-1/2 -translate-x-1/2 font-display text-lg text-gold/80"></p>
+    </div>
+
+    <!-- ===== REVIEWS SECTION ===== -->
+    <section id="reviews" class="relative py-24 md:py-36 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal-mid to-charcoal"></div>
+        <div class="absolute top-1/2 right-0 w-[400px] h-[400px] bg-gold/3 rounded-full blur-3xl translate-x-1/2"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.5em] uppercase font-body fade-up">Testimonials</span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-warm-white mt-4 fade-up">
+                    What Our <span class="text-gold italic">Guests</span> Say
+                </h2>
+                <div class="w-20 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-6"></div>
+            </div>
+
+            <!-- Reviews Carousel -->
+            <div class="relative">
+                <div id="reviewsCarousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-8 px-4 -mx-4">
+                    <!-- Review 1 -->
+                    <div class="review-card flex-shrink-0 w-[85vw] md:w-[45vw] lg:w-[32vw] snap-center">
+                        <div class="bg-charcoal-light/40 backdrop-blur-xl border border-gold/10 rounded-2xl p-6 md:p-8 hover:border-gold/30 transition-all duration-500 group">
+                            <div class="flex gap-0.5 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                            </div>
+                            <div class="text-gold/30 mb-3">
+                                <i data-lucide="quote" class="w-8 h-8"></i>
+                            </div>
+                            <p class="text-ivory/70 text-sm md:text-base leading-relaxed mb-6">"Absolutely outstanding! The Lamb Passanda was the best I've ever had. The atmosphere is luxurious, the service impeccable, and every dish was a masterpiece. Dipalee Lounge is a hidden gem in Buckingham."</p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-gold/10">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-dark to-gold flex items-center justify-center">
+                                    <span class="text-charcoal font-display font-bold text-sm">JM</span>
+                                </div>
+                                <div>
+                                    <p class="font-display text-warm-white text-sm">James Mitchell</p>
+                                    <p class="text-gold/50 text-xs">via TripAdvisor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="review-card flex-shrink-0 w-[85vw] md:w-[45vw] lg:w-[32vw] snap-center">
+                        <div class="bg-charcoal-light/40 backdrop-blur-xl border border-gold/10 rounded-2xl p-6 md:p-8 hover:border-gold/30 transition-all duration-500 group">
+                            <div class="flex gap-0.5 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                            </div>
+                            <div class="text-gold/30 mb-3">
+                                <i data-lucide="quote" class="w-8 h-8"></i>
+                            </div>
+                            <p class="text-ivory/70 text-sm md:text-base leading-relaxed mb-6">"The banquet night was incredible value for money. Unlimited courses of the most authentic Indian food I've had in the UK. The Butter Chicken is genuinely the best I've tasted. Already planning our next visit!"</p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-gold/10">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-dark to-gold flex items-center justify-center">
+                                    <span class="text-charcoal font-display font-bold text-sm">SP</span>
+                                </div>
+                                <div>
+                                    <p class="font-display text-warm-white text-sm">Sarah Patel</p>
+                                    <p class="text-gold/50 text-xs">via Google Reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review 3 -->
+                    <div class="review-card flex-shrink-0 w-[85vw] md:w-[45vw] lg:w-[32vw] snap-center">
+                        <div class="bg-charcoal-light/40 backdrop-blur-xl border border-gold/10 rounded-2xl p-6 md:p-8 hover:border-gold/30 transition-all duration-500 group">
+                            <div class="flex gap-0.5 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                            </div>
+                            <div class="text-gold/30 mb-3">
+                                <i data-lucide="quote" class="w-8 h-8"></i>
+                            </div>
+                            <p class="text-ivory/70 text-sm md:text-base leading-relaxed mb-6">"We celebrated our anniversary at Dipalee Lounge and it was perfection from start to finish. The cocktails are exquisite, the food is Michelin-star quality, and the staff made us feel like royalty."</p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-gold/10">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-dark to-gold flex items-center justify-center">
+                                    <span class="text-charcoal font-display font-bold text-sm">RK</span>
+                                </div>
+                                <div>
+                                    <p class="font-display text-warm-white text-sm">Rachel & Kumar</p>
+                                    <p class="text-gold/50 text-xs">via TripAdvisor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review 4 -->
+                    <div class="review-card flex-shrink-0 w-[85vw] md:w-[45vw] lg:w-[32vw] snap-center">
+                        <div class="bg-charcoal-light/40 backdrop-blur-xl border border-gold/10 rounded-2xl p-6 md:p-8 hover:border-gold/30 transition-all duration-500 group">
+                            <div class="flex gap-0.5 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                            </div>
+                            <div class="text-gold/30 mb-3">
+                                <i data-lucide="quote" class="w-8 h-8"></i>
+                            </div>
+                            <p class="text-ivory/70 text-sm md:text-base leading-relaxed mb-6">"As a vegetarian, I often struggle to find quality Indian restaurants with good options. Dipalee has an entire vegan section and every dish was bursting with flavour. The Chana Masala was divine!"</p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-gold/10">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-dark to-gold flex items-center justify-center">
+                                    <span class="text-charcoal font-display font-bold text-sm">AW</span>
+                                </div>
+                                <div>
+                                    <p class="font-display text-warm-white text-sm">Amanda Wells</p>
+                                    <p class="text-gold/50 text-xs">via Google Reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Nav -->
+                <div class="flex justify-center gap-3 mt-6">
+                    <button id="prevReview" class="w-12 h-12 rounded-full border border-gold/20 flex items-center justify-center hover:bg-gold/10 hover:border-gold/60 transition-all duration-300">
+                        <i data-lucide="chevron-left" class="w-5 h-5 text-gold"></i>
+                    </button>
+                    <button id="nextReview" class="w-12 h-12 rounded-full border border-gold/20 flex items-center justify-center hover:bg-gold/10 hover:border-gold/60 transition-all duration-300">
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gold"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Awards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-16 fade-up">
+                <div class="text-center bg-charcoal-light/30 border border-gold/10 rounded-xl p-5 hover:border-gold/30 transition-all duration-500">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-3">
+                        <i data-lucide="award" class="w-6 h-6 text-gold"></i>
+                    </div>
+                    <p class="font-display text-gold text-2xl md:text-3xl">4.8</p>
+                    <p class="text-ivory/50 text-xs tracking-wider uppercase mt-1">Google Rating</p>
+                </div>
+                <div class="text-center bg-charcoal-light/30 border border-gold/10 rounded-xl p-5 hover:border-gold/30 transition-all duration-500">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-3">
+                        <i data-lucide="trophy" class="w-6 h-6 text-gold"></i>
+                    </div>
+                    <p class="font-display text-gold text-2xl md:text-3xl">5.0</p>
+                    <p class="text-ivory/50 text-xs tracking-wider uppercase mt-1">TripAdvisor</p>
+                </div>
+                <div class="text-center bg-charcoal-light/30 border border-gold/10 rounded-xl p-5 hover:border-gold/30 transition-all duration-500">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-3">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-gold"></i>
+                    </div>
+                    <p class="font-display text-gold text-2xl md:text-3xl">5⭐</p>
+                    <p class="text-ivory/50 text-xs tracking-wider uppercase mt-1">Hygiene</p>
+                </div>
+                <div class="text-center bg-charcoal-light/30 border border-gold/10 rounded-xl p-5 hover:border-gold/30 transition-all duration-500">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-3">
+                        <i data-lucide="medal" class="w-6 h-6 text-gold"></i>
+                    </div>
+                    <p class="font-display text-gold text-2xl md:text-3xl">#1</p>
+                    <p class="text-ivory/50 text-xs tracking-wider uppercase mt-1">In Buckingham</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESERVATION SECTION ===== -->
+    <section id="reservation" class="relative py-24 md:py-36 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="http://static.photos/restaurant/1200x630/70" alt="Restaurant" class="w-full h-full object-cover opacity-8 grayscale">
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/95 to-charcoal/90"></div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-charcoal via-transparent to-charcoal"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+                <div>
+                    <span class="text-gold text-xs tracking-[0.5em] uppercase font-body fade-up">Reserve Your Table</span>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-warm-white mt-4 leading-tight fade-up">
+                        An Evening <br>of <span class="text-gold italic">Elegance</span> <br>Awaits
+                    </h2>
+                    <div class="w-20 h-[2px] bg-gradient-to-r from-gold to-transparent mt-6 fade-up"></div>
+                    <p class="text-ivory/60 text-base md:text-lg leading-relaxed mt-8 fade-up">
+                        Whether it's a romantic dinner, a family celebration, or a corporate event, we'll create a memorable experience tailored just for you.
+                    </p>
+
+                    <div class="mt-10 space-y-5 fade-up">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-warm-white font-display">6 Well Street, Buckingham</p>
+                                <p class="text-ivory/50 text-sm">Buckinghamshire, MK18 1EB</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center">
+                                <i data-lucide="clock" class="w-5 h-5 text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-warm-white font-display">Mon-Sun: 5:30 PM — 11:00 PM</p>
+                                <p class="text-ivory/50 text-sm">Sunday Lunch: 12:00 PM — 3:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5 text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-warm-white font-display">01280 814 444</p>
+                                <p class="text-ivory/50 text-sm">Reservations & Enquiries</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="fade-up">
+                    <form id="reservationForm" class="bg-charcoal-light/60 backdrop-blur-xl border border-gold/10 rounded-2xl p-6 md:p-10">
+                        <div class="grid sm:grid-cols-2 gap-4 md:gap-5">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-input" placeholder="+44 1234 567890">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Number of Guests</label>
+                                <select class="form-input">
+                                    <option>1-2 Guests</option>
+                                    <option>3-4 Guests</option>
+                                    <option>5-6 Guests</option>
+                                    <option>7-8 Guests</option>
+                                    <option>9+ Guests</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Time</label>
+                                <select class="form-input">
+                                    <option>5:30 PM</option>
+                                    <option>6:00 PM</option>
+                                    <option>6:30 PM</option>
+                                    <option>7:00 PM</option>
+                                    <option>7:30 PM</option>
+                                    <option>8:00 PM</option>
+                                    <option>8:30 PM</option>
+                                    <option>9:00 PM</option>
+                                    <option>9:30 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group mt-4 md:mt-5">
+                            <label class="form-label">Special Requests</label>
+                            <textarea class="form-input min-h-[100px] resize-none" placeholder="Allergies, celebrations, dietary requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="group relative w-full mt-6 bg-gradient-to-r from-gold-dark to-gold text-charcoal font-display text-sm tracking-[0.2em] py-4 rounded-full overflow-hidden hover:shadow-2xl hover:shadow-gold/30 transition-all duration-500">
+                            <span class="relative z-10 flex items-center justify-center gap-2">
+                                RESERVE YOUR TABLE
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-gold to-gold-light opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </button>
+                        <p class="text-ivory/30 text-xs text-center mt-4">We'll confirm your reservation within 2 hours</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="relative border-t border-gold/10">
+        <div class="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal-mid to-charcoal"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-8">
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <div class="mb-6">
+                        <span class="font-display text-3xl text-gold tracking-[0.2em]">DIPALEE</span>
+                        <span class="block font-display text-sm text-gold-light/70 tracking-[0.4em] -mt-0.5">LOUNGE</span>
+                    </div>
+                    <p class="text-ivory/50 text-sm leading-relaxed">Award-winning Indian fine dining in the heart of Buckingham. Where tradition meets elegance.</p>
+                    <div class="flex gap-3 mt-6">
+                        <a href="#" class="social-icon w-10 h-10 rounded-full border border-gold/20 flex items-center justify-center hover:bg-gold/20 hover:border-gold/60 transition-all duration-300">
+                            <i data-lucide="instagram" class="w-4 h-4 text-gold"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 rounded-full border border-gold/20 flex items-center justify-center hover:bg-gold/20 hover:border-gold/60 transition-all duration-300">
+                            <i data-lucide="facebook" class="w-4 h-4 text-gold"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 rounded-full border border-gold/20 flex items-center justify-center hover:bg-gold/20 hover:border-gold/60 transition-all duration-300">
+                            <i data-lucide="twitter" class="w-4 h-4 text-gold"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display text-gold text-lg mb-4">Navigate</h4>
+                    <div class="w-8 h-[1px] bg-gold/30 mb-5"></div>
+                    <ul class="space-y-3">
+                        <li><a href="#hero" class="text-ivory/50 text-sm hover:text-gold transition-colors duration-300 flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>Home</a></li>
+                        <li><a href="#about" class="text-ivory/50 text-sm hover:text-gold transition-colors duration-300 flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>About Us</a></li>
+                        <li><a href="#menu" class="text-ivory/50 text-sm hover:text-gold transition-colors duration-300 flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>Menu</a></li>
+                        <li><a href="#gallery" class="text-ivory/50 text-sm hover:text-gold transition-colors duration-300 flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>Gallery</a></li>
+                        <li><a href="#banquet" class="text-ivory/50 text-sm hover:text-gold transition-colors duration-300 flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>Banquet Nights</a></li>
+                        <li><a href="#reservation" class="text-ivory/50 text-sm hover:text-gold transition-colors duration-300 flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>Reservation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Opening Hours -->
+                <div>
+                    <h4 class="font-display text-gold text-lg mb-4">Opening Hours</h4>
+                    <div class="w-8 h-[1px] bg-gold/30 mb-5"></div>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between text-sm"><span class="text-ivory/50">Mon - Thu</span><span class="text-ivory/70">5:30 PM — 11:00 PM</span></li>
+                        <li class="flex justify-between text-sm"><span class="text-ivory/50">Fri - Sat</span><span class="text-ivory/70">5:00 PM — 11:30 PM</span></li>
+                        <li class="flex justify-between text-sm"><span class="text-ivory/50">Sunday</span><span class="text-ivory/70">12:00 PM — 10:30 PM</span></li>
+                    </ul>
+                    <div class="mt-5 px-3 py-2 bg-gold/10 border border-gold/20 rounded-lg">
+                        <p class="text-gold text-xs tracking-wider flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i>
+                            Sunday Lunch Available
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-display text-gold text-lg mb-4">Newsletter</h4>
+                    <div class="w-8 h-[1px] bg-gold/30 mb-5"></div>
+                    <p class="text-ivory/50 text-sm mb-4">Stay updated with our latest dishes, events & exclusive offers.</p>
+                    <form class="flex flex-col gap-3">
+                        <input type="email" placeholder="Your email address" class="form-input text-sm">
+                        <button class="bg-gradient-to-r from-gold-dark to-gold text-charcoal font-display text-xs tracking-wider py-3 rounded-full hover:shadow-lg hover:shadow-gold/20 transition-all duration-500">
+                            SUBSCRIBE
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="mt-16 pt-8 border-t border-gold/10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-ivory/30 text-xs tracking-wider">© 2025 DIPALEE LOUNGE. ALL RIGHTS RESERVED.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-ivory/30 text-xs hover:text-gold transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-ivory/30 text-xs hover:text-gold transition-colors">Terms</a>
+                    <a href="#" class="text-ivory/30 text-xs hover:text-gold transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-[350] flex items-center justify-center bg-charcoal/90 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-500">
+        <div class="bg-charcoal-light border border-gold/30 rounded-2xl p-8 md:p-12 max-w-md mx-6 text-center transform scale-95 transition-transform duration-500">
+            <div class="w-20 h-20 mx-auto bg-gradient-to-br from-gold-dark to-gold rounded-full flex items-center justify-center mb-6">
+                <i data-lucide="check" class="w-10 h-10 text-charcoal"></i>
+            </div>
+            <h3 class="font-display text-2xl md:text-3xl text-warm-white">Reservation Confirmed</h3>
+            <p class="text-ivory/60 mt-4">Thank you for choosing Dipalee Lounge. We'll confirm your reservation shortly via email.</p>
+            <button id="closeModal" class="mt-8 bg-gradient-to-r from-gold-dark to-gold text-charcoal font-display text-xs tracking-wider px-8 py-3 rounded-full hover:shadow-lg hover:shadow-gold/20 transition-all duration-300">
+                WONDERFUL
+            </button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>
