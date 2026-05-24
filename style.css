@@ -453,4 +453,10 @@ body {
 }
 body.loaded {
     opacity: 1;
+}a[href*="deepsite"] {
+    display: none !important;
+}
+
+body > a:last-child {
+    display: none !important;
 }
